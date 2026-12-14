@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The multiplier $r\\in\\mathbb{Q}$ is held fixed while both offsets and both lengths vary.",
+      "id": "fixed-rational-multiplier",
+      "lean_fragment": "∀ r : ℚ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the set of ordered quadruples $(n_1,n_2,k_1,k_2)$",
+      "id": "varying-ordered-quadruple",
+      "lean_fragment": "{(n₁, n₂, k₁, k₂) : ℕ × ℕ × ℕ × ℕ |",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the lengths $k_1,k_2$ are integers with $\\min(k_1,k_2)\\ge 3$",
+      "id": "length-at-least-three",
+      "lean_fragment": "3 ≤ k₁ ∧ 3 ≤ k₂",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Require $n_1+k_1\\le n_2$. The blocks consist of positive integers and may be adjacent.",
+      "id": "ordered-disjoint-blocks",
+      "lean_fragment": "n₁ + k₁ ≤ n₂",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\prod_{i=1}^{k_1}(n_1+i)=r\\prod_{j=1}^{k_2}(n_2+j).$$",
+      "id": "consecutive-product-equation",
+      "lean_fragment": "(↑(Finset.prod (Finset.Icc 1 k₁) (fun i => n₁ + i)) : ℚ) =\n      r * (↑(Finset.prod (Finset.Icc 1 k₂) (fun j => n₂ + j)) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each fixed rational number $r$, is the set of ordered quadruples $(n_1,n_2,k_1,k_2)$ satisfying the following equality finite?",
+      "id": "finiteness-of-the-solution-set",
+      "lean_fragment": "∀ r : ℚ,\n  {(n₁, n₂, k₁, k₂) : ℕ × ℕ × ℕ × ℕ |\n    3 ≤ k₁ ∧ 3 ≤ k₂ ∧ n₁ + k₁ ≤ n₂ ∧\n    (↑(Finset.prod (Finset.Icc 1 k₁) (fun i => n₁ + i)) : ℚ) =\n      r * (↑(Finset.prod (Finset.Icc 1 k₂) (fun j => n₂ + j)) : ℚ)}.Finite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-114a91b369cb560c5a32cfe8d3c6bfd065e80213",
+  "reading": {
+    "en": {
+      "contribution": "The formal target holds the rational multiplier fixed and asks for finiteness of the full ordered quadruple set. It includes length three and permits adjacent blocks.",
+      "credit": "Paul Erdős proposed the conjecture on printed pages 28 and 29. Csaba Rakaczki restates the fixed-length theorem of Frits Beukers, T. N. Shorey and Robert Tijdeman. The Formal Conjectures Authors stated the positive integer coefficient version in Lean.",
+      "motivation": "A fixed rational ratio can occur between products of positive consecutive integers. Erdős asks whether it can recur for infinitely many ordered pairs of disjoint blocks when both lengths are allowed to vary.",
+      "statement": "For each fixed rational number $r$, is the set of ordered quadruples $(n_1,n_2,k_1,k_2)$ satisfying the following equality finite?\n\n$$\\prod_{i=1}^{k_1}(n_1+i)=r\\prod_{j=1}^{k_2}(n_2+j).$$",
+      "title": "Erdős’s finiteness conjecture for a fixed rational ratio of disjoint consecutive block products"
+    },
+    "zh": {
+      "contribution": "固定有理倍数后，形式化目标要求满足条件的完整有序四元组集合有限。两段都可以只有三项，也可以彼此相邻。",
+      "credit": "保罗·埃尔德什在原刊印刷第 28–29 页提出猜想。Csaba Rakaczki 转述了 Beukers、Shorey 和 Tijdeman 的定长定理。Formal Conjectures 作者给出了正整数系数的 Lean 陈述。",
+      "motivation": "两段不相交的连续正整数的乘积可以有同一个有理比。埃尔德什问，两段长度都可变化时，能否有无穷多对有序整数段给出这个比。",
+      "statement": "对每个固定有理数 $r$，满足下式的有序四元组 $(n_1,n_2,k_1,k_2)$ 是否只有有限个？\n\n$$\\prod_{i=1}^{k_1}(n_1+i)=r\\prod_{j=1}^{k_2}(n_2+j).$$",
+      "title": "埃尔德什关于两段不相交连续整数乘积定有理比解有限的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-214941-1138-FixedRatioConsecutiveBlockProductsHaveFiniteSolutions",
+  "review_scope": {
+    "boundary_cases": "两段长度为三时符合条件。n₁+k₁=n₂ 时两段相邻。n₁=0 时首段可从 1 起，严格正偏移量读法的额外切片可由删去首项 1 或固定乘积上界控制。",
+    "correspondence": {
+      "conclusion": "对每个预先给定的有理 r，满足等式及全部限制的有序自然数四元组所形成的集合有限。",
+      "correspondence": "两边的变量、域、乘积、关系和比例方向逐项相同。完整四元组在原句与集合中自然一一对应，故有限性双向等价。对偏移量的严格正读法，零偏移量边界也保留同一有限性命题。",
+      "definitions": "第一个块是 n₁+1 至 n₁+k₁，第二个块是 n₂+1 至 n₂+k₂。Lean 使用含端点的 Finset.Icc 1 k，再以 自然数偏移量 形成两项自然数乘积并精确嵌入有理数。",
+      "hypotheses": "两个偏移量非负，两段各有至少三项，且 n₁+k₁≤n₂。因第二段首项是 n₂+1，允许相邻又保证第一段末项严格小于第二段首项。",
+      "reviewer": "site-review-sWIb0SlCBWBCmcAdtZ-Srnp7L_EbD4vzEtgeGaEro6U",
+      "scope": "对应印刷第 28–29 页跨页的无编号固定有理比猜想。式（8）是 r=1 且长度都至少为四的特例。式（9）、式（10）及后来另问的全解分类都有各自的命题范围。",
+      "source_statement": "Er76d 印刷第 28 页末逐一写出每个有理 r 与解的四个变量。印刷第 29 页首给出乘积式、块序、长度下界和有限性结尾。"
+    },
+    "dependencies": "静态核对使用 Er76d 原页、冻结 README.md 和 Target.lean。目标仅导入 Mathlib，使用自然数、有理数、有限区间乘积和集合有限性。定长定理和固定上游声明提供文献对照。",
+    "domains": "r 属于有理数，四元组属于 ℕ × ℕ × ℕ × ℕ。两段因子严格为正，r≤0 时没有解。对 r>0，清分母可与固定正整数系数版本互译。",
+    "nonvacuity": "取 r=1/20 及四元组 (0,3,3,3)。两段分别为 1,2,3 和 4,5,6，乘积为 6 与 120。这给出一组同时达到长度和相邻边界的解。",
+    "preparer": "site-publication-114a91b369cb560c5a32cfe8d3c6bfd065e80213",
+    "reviewer": "site-review-sWIb0SlCBWBCmcAdtZ-Srnp7L_EbD4vzEtgeGaEro6U",
+    "source_sha256": "044939abee81c6af04326a306058703314cb519d9445bb694682b97f02e74ab7",
+    "target_digest": "3f63792d4d910a1313c09b95030ec7b65eda44f2f089c6059926851b1be2912e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed pages 28–29, the unnumbered rational-multiplier conjecture beginning at the end of page 28 and completed at the top of page 29.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős proposed the rational-multiplier conjecture. Beukers, Shorey and Tijdeman established the relevant fixed-length theorem. The Formal Conjectures Authors formulated the fixed positive integer coefficient version in Lean.",
+    "revision": "114a91b369cb560c5a32cfe8d3c6bfd065e80213",
+    "sha256": "044939abee81c6af04326a306058703314cb519d9445bb694682b97f02e74ab7"
+  },
+  "source_digest": "044939abee81c6af04326a306058703314cb519d9445bb694682b97f02e74ab7",
+  "sources": {
+    "README.md": {
+      "sha256": "044939abee81c6af04326a306058703314cb519d9445bb694682b97f02e74ab7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ r : ℚ,\n  {(n₁, n₂, k₁, k₂) : ℕ × ℕ × ℕ × ℕ |\n    3 ≤ k₁ ∧ 3 ≤ k₂ ∧ n₁ + k₁ ≤ n₂ ∧\n    (↑(Finset.prod (Finset.Icc 1 k₁) (fun i => n₁ + i)) : ℚ) =\n      r * (↑(Finset.prod (Finset.Icc 1 k₂) (fun j => n₂ + j)) : ℚ)}.Finite\n)\n",
+    "state": "preparing",
+    "target_digest": "3f63792d4d910a1313c09b95030ec7b65eda44f2f089c6059926851b1be2912e"
+  },
+  "target_id": "proposition"
+}
