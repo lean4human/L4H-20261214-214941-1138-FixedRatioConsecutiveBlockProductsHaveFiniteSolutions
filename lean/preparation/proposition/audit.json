@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "r=0 或 r<0 时右侧非正而左侧为正，解集为空，故保留所有有理数这一量词。",
+      "clause": "fixed-rational-multiplier",
+      "conclusion": "有限性要求作用于选定 r 的解集，容许这些有限集的大小随 r 改变。",
+      "definitions": "r 是左侧乘积相对于右侧乘积的有理乘数。等式中右侧写作 r 乘第二段的积。",
+      "dependencies": "Lean 第 4 行的 ℚ 与第 7–8 行两处向 ℚ 的强制转换给出精确的有理数等式。",
+      "hypotheses": "原句将 r 放在有理数域。两段所有因子为正，从等式可推出任何实际有解的 r 必为正。",
+      "nonvacuity": "r=1/20 可取左段 1,2,3 与右段 4,5,6，乘积等式为 6=(1/20)·120。",
+      "quantifiers": "第 28 页末按每个有理数 r 逐一断言，Lean 把 ∀ r 放在解集外，因此单次计数的 r 已固定。",
+      "scope_and_credit": "固定有理数的量词来自 Erdős 第 28 页末。形式化上游 general 的正整数系数表述在正比值时可清分母互译。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n₁=0 时左段可从 1 开始。由于 n₂≥n₁+k₁ 且 k₁≥3，n₂ 此时仍为正。",
+      "clause": "varying-ordered-quadruple",
+      "conclusion": "计数对象保留两个偏移量和两段长度。用全四元组作为元素可直接表达原句的解数。",
+      "definitions": "前两个坐标是偏移量，后两个坐标是对应的段长。每个有序四元组唯一决定一对按数值顺序排列的块。",
+      "dependencies": "Lean 第 5 行给出四个自然数坐标，第 6–8 行对这些坐标施加与正文相同的限制。",
+      "hypotheses": "两个偏移量非负，段长为至少三的自然数，四个坐标还须合起来满足块序及乘积方程。",
+      "nonvacuity": "当 r=1/360360 时，(0,7,6,8) 与 (1,6,3,7) 都是解。两组的四个对应坐标都不同，左右乘积依次为 720 与 259459200、24 与 8648640。",
+      "quantifiers": "印刷第 28 页末的括号点名四个解变量。Lean 对固定的 r 令四个坐标共同在集合中取值。",
+      "scope_and_credit": "四个坐标来自 Erdős 的跨页原句。Rakaczki 印刷第 340 页定理 B 把两段长度作为给定参数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度二被排除，长度三纳入。第 28 页式（8）前分别印 k₁>3、k₂>3，对应至少四项。",
+      "clause": "length-at-least-three",
+      "conclusion": "有限性覆盖两段各至少三项的全部解，长度不等及两段同为三项均落在计数范围内。",
+      "definitions": "两个长度的最小值至少三，逐项等价于 k₁≥3 且 k₂≥3。这也是 Lean 的合取条件。",
+      "dependencies": "长度下界直接读取第 29 页首并对应 Lean 第 6 行。第 7–8 行的含端点乘积恰取各自的 k 项。",
+      "hypotheses": "Er76d 第 29 页首写 min(k₁,k₂)≥3，故 k₁ 或 k₂ 恰为三时仍符合本题假设。",
+      "nonvacuity": "四元组 (0,3,3,3) 在 r=1/20 的方程中有解，说明两段同取三个因子的边界确有实例。",
+      "quantifiers": "两段长度均为可变坐标。每个解都须各自满足同一个长度下界，包括两段等长的情形。",
+      "scope_and_credit": "下界三来自 Erdős 跨页猜想。Formal Conjectures 的 general 使用自然数上的 2<k₁、2<k₂。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n₂=n₁+k₁ 时两段相邻。n₂=n₁+k₁−1 时第二段首项恰为第一段末项，违反条件。",
+      "clause": "ordered-disjoint-blocks",
+      "conclusion": "有限性只数按原次序严格不相交的块对。两段的端点无重合，间隔可为零个整数。",
+      "definitions": "第一段末项是 n₁+k₁，第二段首项是 n₂+1。整数上 n₁+k₁≤n₂ 等价于前一末项严格小于后一首项。",
+      "dependencies": "Lean 第 6 行直接检查偏移量不等式，第 7–8 行的求积下界 1 决定第二段首项是 n₂+1。",
+      "hypotheses": "第 29 页首给出 n₂≥n₁+k₁。第 28 页式（8）前也写出同一关系，第 6 行按同一方向编码。",
+      "nonvacuity": "左段 1,2,3 与右段 4,5,6 在块序等号边界组成合法解，且满足固定比值 1/20。",
+      "quantifiers": "固定 r 后，块序条件对解集中的每个四元组判定，并约束第一段必在第二段之下。",
+      "scope_and_credit": "块序由 Erdős 在原刊第 29 页首明写。ErGr80 和 #388 中固定系数段是相关提问，原页已足以确定这项限制。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "求积包含第一项和最后一项。取长度三时恰乘三项。n₁=0 时第一因子 1 保留在乘积内。",
+      "clause": "consecutive-product-equation",
+      "conclusion": "这条等式筛选原题的解。将求积指标从原页的 j 改写成左 i、右 j 不改变任何因子。",
+      "definitions": "Finset.Icc 包含两端，左、右分别累乘 n₁+i、n₂+j。自然数乘积转入 ℚ 后，右边乘 r。",
+      "dependencies": "Finset.prod 与 Finset.Icc 提供自然数区间乘积，转成有理数使固定比例等式保留原有精度。",
+      "hypotheses": "每段长度至少三，偏移量非负，故两项乘积均为正整数。两个乘积因子所用下标和偏移量逐一对应。",
+      "nonvacuity": "给定 r=1/20，展开四元组 (0,3,3,3) 的乘积得 6 和 120，验证比例方向和端点。",
+      "quantifiers": "每组四元组在其固定 r 下检验等式。两个求积指标分别遍历从一至对应长度的整数。",
+      "scope_and_credit": "等式源自 Erdős 第 29 页顶端。Rakaczki 的定长降阶乘式可用两段末项作自变量进行对应。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空解集也有限。r=1 且两段均至少四项时得到式（8）的有限性范围，长度三的边界由跨页版本纳入。",
+      "clause": "finiteness-of-the-solution-set",
+      "conclusion": "完整解集的有限性与原句的解数有限双向等价。固定长度的切片有限仍容许跨长度出现无穷多解。",
+      "definitions": "集合推导式收集满足三项边界及精确乘积等式的有序四元组。Lean 的 .Finite 作用于整个集合。",
+      "dependencies": "Lean 第 4–8 行按 r 构造解集并在末尾调用 .Finite。审查以冻结目标字节和原刊给定范围为据。",
+      "hypotheses": "集合内的限制逐项对应跨页原句，包含两段各至少三项、块序和固定有理倍数的乘积等式。",
+      "nonvacuity": "相邻的两个三项块给出 r=1/20 的实际解，所以结论对某些固定 r 涉及非空解集。",
+      "quantifiers": "第 28 页末在给定 r 后询问解的个数，第 29 页首用 “is finite.” 收束。Lean 对每个 r 断言整个解集有限。",
+      "scope_and_credit": "Erdős 提出完整四元组的有限性。Rakaczki 定理 B 只覆盖定长切片。ErGr80 与 #388 另问如何分类等积解。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "83319c4effefb6512cb0a2a733346f50d6f756a966350ae3caea1125c3ce4cc7",
+  "repository": "lean4human/L4H-20261214-214941-1138-FixedRatioConsecutiveBlockProductsHaveFiniteSolutions",
+  "reviewer_operation": "site-review-sWIb0SlCBWBCmcAdtZ-Srnp7L_EbD4vzEtgeGaEro6U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "完整提问从第 28 页末的 “for every rational r” 延续到第 29 页首的 “is finite.”。它逐一列出 n₁,n₂,k₁,k₂，给出乘积等式及 n₂≥n₁+k₁、min(k₁,k₂)≥3。冻结稿与 Lean 对每个 r 用这四个量组成同一有序解集，别处的式（8）门槛和 ErGr80、#388 的分类提问都有各自定位。正因子读法下，非正 r 的集合为空。允许首段从 1 开始也与严格正偏移量的有限性读法等价，理由是首项 1 可在长度至少四时删去，长度三时右段末项受 6/r 限制。保存的定长结果只覆盖各长度切片。",
+  "source_digest": "044939abee81c6af04326a306058703314cb519d9445bb694682b97f02e74ab7",
+  "target_id": "proposition"
+}
