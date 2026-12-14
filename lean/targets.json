@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-214941-1138-FixedRatioConsecutiveBlockProductsHaveFiniteSolutions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3f63792d4d910a1313c09b95030ec7b65eda44f2f089c6059926851b1be2912e",
+      "source": {
+        "revision": "2cc8e729a66a8268c28e107c3999615ab1c54e9d",
+        "path": "README.md",
+        "sha256": "fe328900ac96e455045d17df43b51c207112edb6c1144223ea24323b6602a1f0",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed pages 28–29, the unnumbered rational-multiplier conjecture beginning at the end of page 28 and completed at the top of page 29.",
+        "prior_credit": "Paul Erdős proposed the rational-multiplier conjecture. Beukers, Shorey and Tijdeman established the relevant fixed-length theorem. The Formal Conjectures Authors formulated the fixed positive integer coefficient version in Lean."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each fixed rational number $r$, is the set of ordered quadruples $(n_1,n_2,k_1,k_2)$ satisfying the following equality finite?\n\n$$\\prod_{i=1}^{k_1}(n_1+i)=r\\prod_{j=1}^{k_2}(n_2+j).$$",
+          "title": "Erdős’s finiteness conjecture for a fixed rational ratio of disjoint consecutive block products",
+          "value": "The target fixes the multiplier before counting solutions. It asks whether that ratio can recur for infinitely many different pairs of disjoint blocks whose lengths can vary and may be as small as three."
+        },
+        "zh": {
+          "statement": "对每个固定有理数 $r$，满足下式的有序四元组 $(n_1,n_2,k_1,k_2)$ 是否只有有限个？\n\n$$\\prod_{i=1}^{k_1}(n_1+i)=r\\prod_{j=1}^{k_2}(n_2+j).$$",
+          "title": "埃尔德什关于两段不相交连续整数乘积定有理比解有限的猜想",
+          "value": "这项命题先固定倍数，再数满足条件的解。它问同一有理比能否出现在无穷多对不相交的连续整数段上，每段长度可变且至少为三。"
+        }
+      }
+    }
+  }
 }
